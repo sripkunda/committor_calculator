@@ -87,16 +87,17 @@ def hill_scale_for_pair(
         if trajectory.shape[0] < 2:
             continue
         in_source = source.contains(trajectory)
+        frame_weights = segments.frame_multipliers(start, stop - 1)
         interval_weight = segment_weight / (trajectory.shape[0] - 1)
         source_mask = in_source[:-1]
         if np.any(source_mask):
-            weights = np.full(np.sum(source_mask), interval_weight * frame_interval)
+            weights = interval_weight * frame_weights[source_mask] * frame_interval
             source_points.append(trajectory[:-1][source_mask])
             source_weights.append(weights)
             source_occupancy += weights.sum()
         exits = in_source[:-1] & (~in_source[1:])
         if np.any(exits):
-            weights = np.full(np.sum(exits), interval_weight)
+            weights = interval_weight * frame_weights[exits]
             exit_points.append(trajectory[1:][exits])
             exit_weights.append(weights)
             exit_flux += weights.sum()

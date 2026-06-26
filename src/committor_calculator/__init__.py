@@ -10,7 +10,13 @@ from .calibration import (
     first_passage_samples,
     kaplan_meier_restricted_mean,
 )
-from .data import PairData, SegmentData, load_gexf_segments, transition_pairs
+from .data import (
+    PairData,
+    SegmentData,
+    load_gexf_segments,
+    load_lineage_dat_segments,
+    transition_pairs,
+)
 from .diffusion import (
     DiffusionField,
     estimate_binned_diffusion,
@@ -55,6 +61,7 @@ __all__ = [
     "colored_flux_mfpt_from_gexf",
     "colored_flux_dataset_from_gexf",
     "load_gexf_segments",
+    "load_lineage_dat_segments",
     "kaplan_meier_restricted_mean",
     "solve_committor",
     "solve_mfpt",
