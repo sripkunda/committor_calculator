@@ -8,3 +8,5 @@ dist/
 *.egg-info/
 cache/
 results/
+THEORY.MD
+.agents

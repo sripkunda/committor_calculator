@@ -1,6 +1,6 @@
 import numpy as np
 
-from committor_calculator import DirichletModel
+from committor_kmc import DirichletModel
 
 
 def test_dirichlet_scaling_changes_only_clock():

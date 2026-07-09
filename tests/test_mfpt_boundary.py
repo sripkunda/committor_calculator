@@ -1,6 +1,6 @@
 import numpy as np
 
-from committor_calculator import (
+from committor_kmc import (
     BoxState,
     CosineTensorBasis,
     DirichletModel,

@@ -8,29 +8,29 @@ import matplotlib.pyplot as plt
 import numpy as np
 from scipy.optimize import minimize
 
-from committor_calculator import (
+from committor_kmc import (
     BoxState,
     CosineTensorBasis,
     build_dirichlet_model,
     empirical_quadrature,
     estimate_binned_diffusion,
+    hill_scale_for_pair,
     load_lineage_dat_segments,
     solve_committor,
     solve_mfpt,
     transition_pairs,
 )
-from committor_calculator.diagnostics import weighted_correlation, weighted_rmse
-from committor_calculator.reference import (
+from committor_kmc.diagnostics import weighted_correlation, weighted_rmse
+from committor_kmc.reference import (
     build_reversible_grid_generator,
     solve_reference_committor,
     solve_reference_mfpt,
     weighted_state_average,
 )
-from hill_local_calibration import hill_scale_for_pair
 
 
-PROJECT = Path(__file__).resolve().parents[2]
-PACKAGE_ROOT = Path(__file__).resolve().parents[1]
+PROJECT = Path(__file__).resolve().parents[3]
+PACKAGE_ROOT = Path(__file__).resolve().parents[2]
 RESULTS = PACKAGE_ROOT / "results"
 DOMAIN = np.array([[-2.0, 2.0], [-1.0, 2.5]])
 BETA = 1.1

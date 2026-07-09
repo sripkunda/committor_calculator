@@ -6,8 +6,9 @@ from pathlib import Path
 
 import numpy as np
 
-from committor_calculator import (
+from committor_kmc import (
     BoxState,
+    evaluate_hill_rate,
     PeriodicFourierBasis,
     build_dirichlet_model,
     empirical_quadrature,
@@ -18,11 +19,10 @@ from committor_calculator import (
     solve_mfpt,
     transition_pairs,
 )
-from hill_committor_rates import evaluate_hill_rate
 
 
-PROJECT = Path(__file__).resolve().parents[2]
-PACKAGE_ROOT = Path(__file__).resolve().parents[1]
+PROJECT = Path(__file__).resolve().parents[3]
+PACKAGE_ROOT = Path(__file__).resolve().parents[2]
 RESULTS = PACKAGE_ROOT / "results"
 PERIODS = np.array([360.0, 360.0])
 DOMAIN = np.array([[-180.0, 180.0], [-180.0, 180.0]])
